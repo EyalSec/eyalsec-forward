@@ -1,0 +1,302 @@
+{
+  "index_patterns": [
+    "logs-eyalsec.events-*"
+  ],
+  "data_stream": {},
+  "priority": 200,
+  "_meta": {
+    "description": "EyalSec es-python security events written by eyalsec-forward",
+    "managed_by": "eyalsec-forward",
+    "ecs_version": "8.17.0"
+  },
+  "template": {
+    "settings": {
+      "index": {
+        "codec": "best_compression"
+      }
+    },
+    "mappings": {
+      "dynamic": true,
+      "date_detection": false,
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "ecs": {
+          "properties": {
+            "version": {
+              "type": "keyword",
+              "ignore_above": 1024
+            }
+          }
+        },
+        "data_stream": {
+          "properties": {
+            "type": {
+              "type": "constant_keyword",
+              "value": "logs"
+            },
+            "dataset": {
+              "type": "constant_keyword"
+            },
+            "namespace": {
+              "type": "constant_keyword"
+            }
+          }
+        },
+        "message": {
+          "type": "match_only_text"
+        },
+        "tags": {
+          "type": "keyword",
+          "ignore_above": 1024
+        },
+        "event": {
+          "properties": {
+            "kind": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "category": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "type": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "module": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "dataset": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "provider": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "id": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "action": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "severity": {
+              "type": "long"
+            },
+            "reason": {
+              "type": "keyword",
+              "ignore_above": 1024
+            }
+          }
+        },
+        "log": {
+          "properties": {
+            "level": {
+              "type": "keyword",
+              "ignore_above": 1024
+            }
+          }
+        },
+        "host": {
+          "properties": {
+            "name": {
+              "type": "keyword",
+              "ignore_above": 1024
+            }
+          }
+        },
+        "observer": {
+          "properties": {
+            "vendor": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "product": {
+              "type": "keyword",
+              "ignore_above": 1024
+            }
+          }
+        },
+        "rule": {
+          "properties": {
+            "name": {
+              "type": "keyword",
+              "ignore_above": 1024
+            }
+          }
+        },
+        "vulnerability": {
+          "properties": {
+            "scanner": {
+              "properties": {
+                "vendor": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                }
+              }
+            },
+            "severity": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "category": {
+              "type": "keyword",
+              "ignore_above": 1024
+            }
+          }
+        },
+        "process": {
+          "properties": {
+            "command_line": {
+              "type": "wildcard",
+              "fields": {
+                "text": {
+                  "type": "match_only_text"
+                }
+              }
+            }
+          }
+        },
+        "related": {
+          "properties": {
+            "hosts": {
+              "type": "keyword",
+              "ignore_above": 1024
+            }
+          }
+        },
+        "eyalsec": {
+          "properties": {
+            "id": {
+              "type": "long"
+            },
+            "event_key": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "product": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "agent_kind": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "machine": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "sink": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "source": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "value": {
+              "type": "wildcard"
+            },
+            "count": {
+              "type": "long"
+            },
+            "context": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "exploit": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "origin": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "repr_created": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "trace": {
+              "type": "keyword",
+              "index": false,
+              "doc_values": false,
+              "ignore_above": 32766
+            },
+            "source_code": {
+              "type": "keyword",
+              "index": false,
+              "doc_values": false,
+              "ignore_above": 32766
+            },
+            "sink_code": {
+              "type": "keyword",
+              "index": false,
+              "doc_values": false,
+              "ignore_above": 32766
+            },
+            "sink_file": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "sink_line": {
+              "type": "long"
+            },
+            "sink_function": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "detail": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "run_uid": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "cmdline": {
+              "type": "wildcard"
+            },
+            "extension": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "suppressed": {
+              "type": "boolean"
+            },
+            "sanitize_reason": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "labels": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "test": {
+              "type": "boolean"
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "impact_tags": {
+              "properties": {
+                "label": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "sev": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

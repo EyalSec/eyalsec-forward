@@ -1,0 +1,38 @@
+# OpenTelemetry Collector: receive the logs eyalsec-forward sends over
+# OTLP/HTTP and export them to Grafana Loki and to any other OTLP backend.
+#
+#   eyalsec-forward  --OTLP/HTTP-->  Collector :4318  -->  Loki /otlp
+#
+# Point the forwarder at it:
+#   EYALSEC_FORWARD_SINKS=otlp
+#   OTEL_EXPORTER_OTLP_LOGS_ENDPOINT=http://localhost:4318/v1/logs
+
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch:
+    timeout: 5s
+  # Keep only security events of severity medium and above (WARN is 13).
+  filter/eyalsec:
+    error_mode: ignore
+    logs:
+      log_record:
+        - 'attributes["event.name"] == "eyalsec.security_event" and severity_number < SEVERITY_NUMBER_WARN'
+
+exporters:
+  # Grafana Loki ingests OTLP natively at /otlp (Loki 3.0 and newer).
+  otlphttp/loki:
+    endpoint: http://loki:3100/otlp
+  debug:
+    verbosity: basic
+
+service:
+  pipelines:
+    logs:
+      receivers: [otlp]
+      processors: [filter/eyalsec, batch]
+      exporters: [otlphttp/loki, debug]

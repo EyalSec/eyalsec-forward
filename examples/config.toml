@@ -1,0 +1,53 @@
+# eyalsec-forward configuration. Every setting can also come from the
+# environment: EYALSEC_FORWARD_<SETTING> for [eyalsec], and
+# EYALSEC_FORWARD_<SINK>_<SETTING> for a sink.
+#
+# The EyalSec API key is read from EYALSEC_API_KEY. Secrets below are written
+# as "env:NAME" or "file:/path", so this file can be committed.
+
+[eyalsec]
+# url = "https://eyalsec.com"          # your EyalSec address
+view = "python"                         # es-python events
+min_severity = "medium"                 # info, low, medium, high or critical
+bucket = "live"                         # live, suppressed or all
+detail = true                           # add the stack trace and code location
+poll_interval = 30                      # seconds
+# since = "2026-12-01"                  # first run only; default is "from now"
+state_file = "~/.local/state/eyalsec-forward/state.json"
+
+[sinks.otlp]
+endpoint = "http://localhost:4318/v1/logs"
+# headers = { Authorization = "env:OTLP_AUTH" }
+# resource_attributes = { "deployment.environment.name" = "prod" }
+
+[sinks.datadog]
+api_key = "env:DD_API_KEY"
+site = "datadoghq.com"
+tags = ["env:prod"]
+# events = true                         # also post to the Events API
+
+[sinks.sentry]
+dsn = "env:SENTRY_DSN"
+environment = "prod"
+
+[sinks.splunk]
+url = "https://splunk.example.com:8088"
+token = "env:SPLUNK_HEC_TOKEN"
+index = "security"
+
+[sinks.elastic]
+url = "https://elastic.example.com:9200"
+api_key = "env:ELASTICSEARCH_API_KEY"
+
+[sinks.syslog]
+address = "siem.example.com:6514"
+protocol = "tls"                        # udp, tcp or tls
+
+[sinks.webhook]
+url = "env:WEBHOOK_URL"
+signing_secret = "env:WEBHOOK_SIGNING_SECRET"
+
+# For "eyalsec-forward receive": accept events pushed by EyalSec event forwarding.
+[receive]
+listen = "127.0.0.1:8080"
+signing_secret = "env:EYALSEC_FORWARD_SIGNING_SECRET"

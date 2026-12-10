@@ -1,0 +1,96 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eyalsec-forward"
+dynamic = ["version"]
+description = "Forward es-python (RASP and IAST for Python, by EyalSec) security events to OpenTelemetry, Datadog, Sentry, Splunk, Elasticsearch, syslog and webhooks."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "EyalSec", email = "support@eyalsec.com" }]
+keywords = [
+    "eyalsec", "es-python", "rasp", "iast", "application security", "security events", "siem",
+    "opentelemetry", "otlp", "datadog", "sentry", "splunk", "elasticsearch", "ecs", "syslog", "webhook",
+    "grafana", "loki", "log forwarding", "python security",
+]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security",
+    "Topic :: System :: Logging",
+    "Topic :: System :: Monitoring",
+    "Typing :: Typed",
+]
+dependencies = [
+    "eyalsec>=1.1,<2",
+    "httpx>=0.25,<1",
+    "tomli>=2; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+otlp = ["opentelemetry-sdk>=1.41,<2", "opentelemetry-exporter-otlp-proto-http>=1.41,<2"]
+sentry = ["sentry-sdk>=2,<4"]
+all = [
+    "opentelemetry-sdk>=1.41,<2",
+    "opentelemetry-exporter-otlp-proto-http>=1.41,<2",
+    "sentry-sdk>=2,<4",
+]
+test = [
+    "pytest>=7",
+    "pyyaml>=6",
+    "opentelemetry-sdk>=1.41,<2",
+    "opentelemetry-exporter-otlp-proto-http>=1.41,<2",
+    "sentry-sdk>=2,<4",
+]
+
+[project.scripts]
+eyalsec-forward = "eyalsec_forward.cli:main"
+
+[project.urls]
+Homepage = "https://eyalsec.com"
+Documentation = "https://github.com/EyalSec/eyalsec-forward#readme"
+"Event forwarding docs" = "https://eyalsec.com/docs/event-forwarding"
+"API reference" = "https://eyalsec.com/docs/api-events"
+Source = "https://github.com/EyalSec/eyalsec-forward"
+Issues = "https://github.com/EyalSec/eyalsec-forward/issues"
+Changelog = "https://github.com/EyalSec/eyalsec-forward/blob/main/CHANGELOG.md"
+"es-python" = "https://pypi.org/project/es-python/"
+
+[tool.hatch.version]
+path = "src/eyalsec_forward/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eyalsec_forward"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/eyalsec_forward", "README.md", "LICENSE", "CHANGELOG.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::DeprecationWarning:opentelemetry.*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["UP006", "UP007", "UP035", "UP045", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501", "E402"]

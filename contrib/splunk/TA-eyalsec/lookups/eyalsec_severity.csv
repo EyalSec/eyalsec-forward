@@ -1,0 +1,6 @@
+eyalsec_severity,cim_severity,severity_id
+critical,critical,5
+high,high,4
+medium,medium,3
+low,low,2
+info,informational,1

@@ -1,0 +1,22 @@
+[Unit]
+Description=Forward EyalSec es-python security events
+Documentation=https://github.com/EyalSec/eyalsec-forward
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# /etc/eyalsec-forward/env holds EYALSEC_API_KEY and the sink tokens (mode 0600).
+EnvironmentFile=/etc/eyalsec-forward/env
+ExecStart=/usr/local/bin/eyalsec-forward run --config /etc/eyalsec-forward/config.toml
+Restart=on-failure
+RestartSec=10
+DynamicUser=yes
+StateDirectory=eyalsec-forward
+Environment=EYALSEC_FORWARD_STATE_FILE=/var/lib/eyalsec-forward/state.json
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
