@@ -138,7 +138,7 @@ def write_config(tmp_path, api, hook, extra=""):
         f"""
 [eyalsec]
 url = "{api.url}"
-state_file = "{tmp_path / "state.json"}"
+state_file = '{tmp_path / "state.json"}'  # a literal string: a Windows path has backslashes
 since = "2026-07-05T00:00:00Z"
 window = 31536000
 {extra}
